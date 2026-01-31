@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Timeless Serif";
+  src: url("/fonts/TimelessSerifVF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Timeless Sans";
+  src: url("/fonts/TimelessSansVF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -22,5 +38,53 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Timeless Sans", Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Vaul drawer background scaling */
+html {
+  background: #fff;
+  overflow-x: hidden;
+}
+
+[vaul-drawer-wrapper] {
+  background: #fff;
+}
+
+/* Hide scrollbar for horizontal scroll carousel */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Vaul drawer transition */
+[data-vaul-drawer][data-state="open"] {
+  transition: transform 0.8s ease-out !important;
+}
+
+[data-vaul-drawer][data-state="closed"] {
+  transition: transform 0.8s ease-in !important;
+}
+
+[data-vaul-overlay][data-state="open"] {
+  transition: opacity 0.8s ease-out !important;
+}
+
+[data-vaul-overlay][data-state="closed"] {
+  transition: opacity 0.8s ease-in !important;
+}
+
+/* Blossom Carousel Styles */
+.carousel {
+  --padding-inline: calc(50vw - 233.5px);
+  padding-inline: var(--padding-inline);
+  scroll-padding-inline: var(--padding-inline);
+}
+
+.carousel-item {
+  width: min(467px, 80vw);
+  height: min(514px, 88vw);
+  margin-inline: 10px;
+  scroll-snap-align: center;
 }
